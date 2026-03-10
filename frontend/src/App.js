@@ -1,13 +1,26 @@
-import { PipelineToolbar } from './toolbar';
-import { PipelineUI } from './ui';
-import { SubmitButton } from './submit';
+import "./styles/nodes.css";
+import { PipelineToolbar } from "./toolbar";
+import { PipelineUI } from "./ui";
+import { useStore } from "./store";
+import { submitPipeline } from "./submit";
 
 function App() {
+  const nodes = useStore((state) => state.nodes);
+  const edges = useStore((state) => state.edges);
+
   return (
-    <div>
+    <div className="app-container">
       <PipelineToolbar />
       <PipelineUI />
-      <SubmitButton />
+
+      <div className="submit-wrapper">
+        <button
+          className="submit-btn"
+          onClick={() => submitPipeline(nodes, edges)}
+        >
+          Submit Pipeline
+        </button>
+      </div>
     </div>
   );
 }

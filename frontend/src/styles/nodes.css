@@ -1,0 +1,198 @@
+/* =========================================================
+   GLOBAL APP BACKGROUND
+========================================================= */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(to right, #f1f5f9, #e2e8f0);
+}
+
+/* Prevent horizontal overflow */
+html, body, #root {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   BASE NODE CONTAINER (All Nodes)
+========================================================= */
+
+.node-container {
+  width: 250px;
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+/* Soft hover */
+.node-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   NODE TITLE
+========================================================= */
+
+.node-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1f2937;
+}
+
+/* =========================================================
+   FIELD GROUP
+========================================================= */
+
+.node-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.node-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.node-input,
+.node-select,
+.node-textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 13px;
+  background: #f8fafc;
+  box-sizing: border-box;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.node-input:focus,
+.node-select:focus,
+.node-textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+  background: white;
+}
+
+.node-textarea {
+  resize: none;
+}
+
+/* =========================================================
+   NUMBER INPUT FIX (Delay Node)
+========================================================= */
+
+.node-input::-webkit-outer-spin-button,
+.node-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.node-input[type="number"] {
+  appearance: textfield;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+}
+
+/* =========================================================
+   REACT FLOW FIXES
+========================================================= */
+
+.react-flow {
+  width: 100%;
+  height: 100%;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.react-flow__handle-left {
+  background: #6366f1 !important;
+}
+
+.react-flow__handle-right {
+  background: #22c55e !important;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar-container {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.toolbar-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #1e293b;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toolbar-btn:hover {
+  background: #334155;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.submit-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0 45px 0;
+}
+
+.submit-btn {
+  padding: 14px 36px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.3);
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.4);
+}
+
+.submit-btn:active {
+  transform: scale(0.96);
+}

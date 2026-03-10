@@ -1,35 +1,50 @@
-// textNode.js
-
-import { useState } from 'react';
-import { Handle, Position } from 'reactflow';
+import { useState, useEffect, useRef } from "react";
+import { BaseNode } from "../components/BaseNode";
 
 export const TextNode = ({ id, data }) => {
-  const [currText, setCurrText] = useState(data?.text || '{{input}}');
+  const [text, setText] = useState(data?.text || "");
+  const [variables, setVariables] = useState([]);
+  const textareaRef = useRef(null);
 
-  const handleTextChange = (e) => {
-    setCurrText(e.target.value);
+  // ✅ Auto Resize Logic
+  const autoResize = () => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
+    }
   };
 
+  // ✅ Detect {{variable}}
+  useEffect(() => {
+    const regex = /{{\s*([a-zA-Z_$][a-zA-Z0-9_$]*)\s*}}/g;
+    const matches = [...text.matchAll(regex)];
+    const uniqueVars = [...new Set(matches.map((m) => m[1]))];
+    setVariables(uniqueVars);
+  }, [text]);
+
+  useEffect(() => {
+    autoResize();
+  }, [text]);
+
   return (
-    <div style={{width: 200, height: 80, border: '1px solid black'}}>
-      <div>
-        <span>Text</span>
+    <BaseNode
+      id={id}
+      title="Text"
+      inputs={variables.map((v) => ({ id: v }))}
+      outputs={[{ id: "output" }]}
+    >
+      <div className="node-field-group">
+        <label className="node-label">Text</label>
+        <textarea
+          ref={textareaRef}
+          className="node-textarea"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Type text... use {{variable}}"
+          rows={1}
+        />
       </div>
-      <div>
-        <label>
-          Text:
-          <input 
-            type="text" 
-            value={currText} 
-            onChange={handleTextChange} 
-          />
-        </label>
-      </div>
-      <Handle
-        type="source"
-        position={Position.Right}
-        id={`${id}-output`}
-      />
-    </div>
+    </BaseNode>
   );
-}
+};
