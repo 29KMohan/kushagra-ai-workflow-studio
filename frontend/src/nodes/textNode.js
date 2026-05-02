@@ -31,7 +31,11 @@ export const TextNode = ({ id, data }) => {
     <BaseNode
       id={id}
       title="Text"
-      inputs={variables.map((v) => ({ id: v }))}
+      inputs={
+        variables.length > 0
+          ? variables.map((v) => ({ id: v }))
+          : [{ id: "input" }]
+      }
       outputs={[{ id: "output" }]}
     >
       <div className="node-field-group">

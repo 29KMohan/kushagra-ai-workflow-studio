@@ -9,7 +9,9 @@ body {
 }
 
 /* Prevent horizontal overflow */
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
   overflow-x: hidden;
 }
@@ -81,7 +83,9 @@ html, body, #root {
   font-size: 13px;
   background: #f8fafc;
   box-sizing: border-box;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .node-input:focus,
@@ -170,11 +174,12 @@ html, body, #root {
 ========================================================= */
 
 .submit-wrapper {
-  display: flex;
-  justify-content: center;
-  margin: 25px 0 45px 0;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
 }
-
 .submit-btn {
   padding: 14px 36px;
   border-radius: 14px;
@@ -195,4 +200,10 @@ html, body, #root {
 
 .submit-btn:active {
   transform: scale(0.96);
+}
+.app-container h2 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 28px;
+  font-weight: bold;
 }

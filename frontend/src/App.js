@@ -11,6 +11,7 @@ function App() {
   return (
     <div className="app-container">
       <PipelineToolbar />
+      <h2>Kushagra AI Workflow Studio</h2>
       <PipelineUI />
 
       <div className="submit-wrapper">
@@ -18,7 +19,7 @@ function App() {
           className="submit-btn"
           onClick={() => submitPipeline(nodes, edges)}
         >
-          Submit Pipeline
+          Analyze Workflow
         </button>
       </div>
     </div>
