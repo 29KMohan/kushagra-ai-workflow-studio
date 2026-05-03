@@ -1,4 +1,6 @@
+Vector Shift/
+.vscode/
+.DS_Store
 node_modules/
-__pycache__/
 venv/
-.env
+__pycache__/
